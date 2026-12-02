@@ -1,5 +1,5 @@
 ﻿// Include the namespaces (code libraries) you need below.
-using Repuyan_Maria_Fatima_A4_Game_Project;
+using MohawkGame2D;
 using System;
 using System.Numerics;
 using System.Security.Cryptography.X509Certificates;
@@ -10,6 +10,7 @@ namespace MohawkGame2D
 {
     public class Game
     {
+        //Colours
         public Color MainBody = new Color("F2D48D");
         public Color BG = new Color("AADCE1");
         public Color Border = new Color("F2C65F");
@@ -18,41 +19,71 @@ namespace MohawkGame2D
         public Color PlaceHolder1 = new Color("FFB6C1");
         public Color filter = new Color(0, 255, 255, 10);
         public Music BGM;
-        public string TitleScreen = "Nasan Ka Na Ba?";
+        public Sound Error;
+        public Sound Win;
+
+        /// 
+        /// 
+        /// 
+
         //Classes
         BorderFrame BorderFrame = new BorderFrame();
-        Lives lives = new Lives();
-        PlaceHolder[] placeholder = new PlaceHolder[10];
+        Heart heart = new Heart();
+        Title TS = new Title();
         Orange_Sun SunO = new Orange_Sun();
+   
 
-        //Classes for the Buttons 
-        PinkCircleButton[] CircleP = new PinkCircleButton[10];
 
-        //Font 
-        Font Seamstress = Text.LoadFont("Assests/Fonts/Seamstress.otf");
+        /// 
+        /// 
+        /// 
+
+        //Classes for the Non-Clickable Button Arrays 
+        Green_Flower_Button[] GFlower = new Green_Flower_Button[6];
+        PlaceHolder[] placeholder = new PlaceHolder[6];
+        Yellow_Flower[] YFlower = new Yellow_Flower[6];
+
+
         public void Setup()
         {
             Window.SetSize(800, 600);
-            Window.SetTitle("Nasan Ka Na Ba?");
+            Window.SetTitle("Cute as a Button");
 
             //Tracking the placeholder
             for (int i = 0; i < placeholder.Length; i++)
             {
                 placeholder[i] = new PlaceHolder();
                 placeholder[i].Setup();
-                placeholder[i].position.Y = 100;
+                placeholder[i].position.Y = 400;
                 placeholder[i].position.X = i * 80;
             }
-            BGM = Audio.LoadMusic("Assets/Dressmaker_BGM.wav");
-
-            //Tracking the Pink Circle
-            CircleP = new PinkCircleButton[10];
-            for (int i = 0; i < CircleP.Length; i++)
+            //Tracking the Green Flower Buttons
+            for (int i = 0; i < GFlower.Length; i++)
             {
-                CircleP[i] = new PinkCircleButton();
-                CircleP[i].Setup();
+                GFlower[i] = new Green_Flower_Button();
+                GFlower[i].Setup();
+                GFlower[i].position.Y = 480;
+                GFlower[i].position.X = i * 100;
             }
+            //Tracking the Yellow Flower Buttons
+            for (int i = 0; i < YFlower.Length; i++)
+            {
+                YFlower[i] = new Yellow_Flower();
+                YFlower[i].Setup();
+                YFlower[i].position.Y = 480;
+                YFlower[i].position.X = i * 100;
+            }
+
+            //Tracking the Orange Sun
+            SunO.Setup();
+            SunO.position = new Vector2(300, 300);
+
+            //Load BGM and Sound Effects
+            BGM = Audio.LoadMusic("Assets/Dressmaker_BGM.wav");
+            Error = Audio.LoadSound("Assets/Wrong.wav");
         }
+
+
         public void Update()
         {
             Window.ClearBackground(BG);
@@ -174,52 +205,107 @@ namespace MohawkGame2D
 
             //Classes Update for BorderFrame, lives and icon
             BorderFrame.Update();
-            lives.Update();
             SunO.Update();
+            TS.Update();
 
             //Functions 
             Arrays();
-            Title();
+            LOSE();
+            BackgroundMusic();
+            SoundEffects();
+            Winner();
 
+            //Update Function for "You Lose Screen"
+            heart.Update();
 
-            //Put the update for the PinkCircleButton    
-
+        }
+        public void BackgroundMusic()
+        {
             //Start Playing Music if it is not playing 
             if (Audio.IsPlaying(BGM) == false)
             {
                 Audio.Play(BGM);
+                Audio.SetVolume(BGM, 0.6f);
             }
-
         }
-
         public void Arrays()
         {
+            //appear the placeholder on the screen
             for (int i = 0; i < placeholder.Length; i++)
             {
                 placeholder[i].Update();
+
             }
-            for (int i = 0; i < CircleP.Length; i++)
+
+            //appear the Green Flower Buttons on the screen
+            for (int i = 0; i < GFlower.Length; i++)
             {
-                CircleP[i].Update();
+                GFlower[i].Update();
+            }
+
+            //appear the Yellow Flower Buttons on the screen
+            for (int i = 0; i < YFlower.Length; i++)
+            {
+                YFlower[i].Update();
+
             }
         }
-        
-        public void DepleteLives()
+
+        public void LOSE()
         {
-            //If player touches Orange_Sun, Delete one life 
+
+
+            //If player Clicks Anywhere but Orange Sun, Deplete one Life 
+            if (Input.IsMouseButtonPressed(MouseButton.Left))
+            {
+                heart.lives--;
+            }
+
+            //If player Clicks Sun, Do not take away a life and add one life to the player
+            Vector2 Mouse = Input.GetMousePosition();
+            if (Mouse.X > SunO.position.X && Mouse.X < SunO.position.X + SunO.Size)
+            {
+                if (Mouse.Y > SunO.position.Y && Mouse.Y < SunO.position.Y + SunO.Size)
+                {
+                    if (Input.IsMouseButtonPressed(MouseButton.Left))
+                    {
+                        heart.lives++;
+                    }
+                }
+            }
+        }
+        public void SoundEffects()
+        {
+            //If player Depletes a live, play the "Error" Sound Effect
+            if (heart.lives < -1)
+            {
+                if (Input.IsMouseButtonPressed(MouseButton.Left))
+                {
+                    heart.lives = 0;
+                    Audio.Play(Error);
+                    Audio.SetVolume(Error, 10f);
+                }
+            }
+        }
+        public void Winner()
+        {
+            //if player Clicks the Orange Sun, play the "Win" Sound Effect and change the screen to a green screen 
+            Vector2 Mouse = Input.GetMousePosition();
+            if (Mouse.X > SunO.position.X && Mouse.X < SunO.position.X + SunO.Size)
+                if (Mouse.Y > SunO.position.Y && Mouse.Y < SunO.position.Y + SunO.Size)
+                    if (Input.IsMouseButtonPressed(MouseButton.Left))
+                    {
+                        Audio.Play(Win);
+                        Draw.LineSize = 0;
+                        Draw.FillColor = Color.Green;
+                        Draw.Rectangle(new Vector2(0, 0), new Vector2(800, 600));
+                    }
+
+
 
         }
-        public void Title()
-        {
-            Text.Font = Seamstress;
 
-            //Position of Title Screen
-            Vector2 position = new Vector2(200, 80);
-
-            Text.Size = 50;
-            Text.Draw(TitleScreen, position);
-
-        }
     }
-
 }
+
+

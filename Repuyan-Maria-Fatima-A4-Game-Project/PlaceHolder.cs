@@ -16,24 +16,44 @@ namespace MohawkGame2D
         public float radius;
         public Vector2 velocity;
         public Vector2 size;
+        public int Size = 100;
+
         public void Setup()
         {
-            velocity = Random.Direction() * 300;
+            velocity = Random.Direction() * 100;
         }
 
         public void Update()
         {
             position += velocity * Time.DeltaTime;
-            ///////
-            ////
-            ///////
-
-            ////////
-            ////
-            ///////
-
             //Functions 
             Render();
+            Collisions();
+        }
+        public void Collisions()
+        {
+            //left and right edge 
+            if (position.X < 150)
+            {
+                velocity.X *= -1;
+                position.X = 150;
+            }
+            if (position.X > 650 - Size)
+            {
+                velocity.X *= -1;
+                position.X = 650 - Size;
+            }
+            //up and down edge 
+            if (position.Y < 150)
+            {
+                velocity.Y *= -1;
+                position.Y = 150;
+            }
+            if (position.Y > 450 - Size)
+            {
+                velocity.Y *= -1;
+                position.Y = 450 - Size;
+            }
         }
         public void Render()
         {

@@ -19,16 +19,10 @@
     <PackageReference Include="Raylib-cs" Version="7.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Update="Lives.cs">
+    <Compile Update="Heart.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
     <Compile Update="Orange_Sun.cs">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Compile>
-    <Compile Update="PinkCircleButton.cs">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Compile>
-    <Compile Update="PlaceHolder.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
   </ItemGroup>
@@ -66,7 +60,10 @@
     <None Update="Assets\O_Sun.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Assets\Sun_Yellow_Button.png">
+    <None Update="Assets\Y_Sun.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Wrong.wav">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
