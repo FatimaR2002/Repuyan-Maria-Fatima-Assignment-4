@@ -1,34 +1,31 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Numerics;
-using System.Reflection;
 using System.Text;
-
-using MohawkGame2D;
-using System.Drawing;
 
 namespace MohawkGame2D
 {
-    public class PlaceHolder
+    public class Red_Circle_Button
     {
-        public Color Pink = new Color("F8C8DC");
         public Vector2 position;
-        public float radius;
         public Vector2 velocity;
-        public Vector2 size;
+        public Vector2 radius;
+        public Texture2D RCircle;
         public int Size = 100;
-
         public void Setup()
         {
-            velocity = Random.Direction() * 100;
-        }
+            //add the velocity to the Red Circle Button
+            velocity = Random.Direction() * 300;
 
+            //load the texture for the Red Circle Button
+            RCircle = Graphics.LoadTexture("Assets/R_Circle.png");
+        }
         public void Update()
         {
             position += velocity * Time.DeltaTime;
-            //Functions 
-            Render();
+            //Functions
             Collisions();
+            Render();
         }
         public void Collisions()
         {
@@ -57,10 +54,8 @@ namespace MohawkGame2D
         }
         public void Render()
         {
-            Draw.LineSize = 0f;
-            Draw.FillColor = Pink;
-            Draw.Rectangle(position, new Vector2(50,50));
-        }           
+            Graphics.Scale = 0.1f;
+            Graphics.Draw(RCircle, position);
+        }
     }
 }
-

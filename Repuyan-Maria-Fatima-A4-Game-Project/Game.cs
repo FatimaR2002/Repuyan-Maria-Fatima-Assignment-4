@@ -35,9 +35,13 @@ namespace MohawkGame2D
         YouWin youwin = new YouWin();
 
         //Classes for the Non-Clickable Button Arrays 
-        Green_Flower_Button[] GFlower = new Green_Flower_Button[6];
-        Yellow_Sun[] YSun = new Yellow_Sun[6];
-        Purple_Flower[] PFlower = new Purple_Flower[6];
+        Green_Flower_Button[] GFlower = new Green_Flower_Button[3];
+        Yellow_Sun[] YSun = new Yellow_Sun[3];
+        Purple_Flower[] PFlower = new Purple_Flower[3];
+        Blue_Square[] BSquare = new Blue_Square[3];
+        Green_Square[] GSquare = new Green_Square[4];
+        Red_Circle_Button[] RCircle = new Red_Circle_Button[3];
+        Pink_Circle[] PCircle = new Pink_Circle[3];
         public void Setup()
         {
             Window.SetSize(800, 600);
@@ -70,9 +74,45 @@ namespace MohawkGame2D
                 PFlower[i].position.X = i * 100;
             }
 
-            //Tracking the Orange Sun
+            //Tracking the Blue Square Buttons
+            for (int i = 0; i < BSquare.Length; i++)
+            {
+                BSquare[i] = new Blue_Square();
+                BSquare[i].Setup();
+                BSquare[i].position.Y = 480;
+                BSquare[i].position.X = i * 100;
+            }
+
+            //Tracking the Green Square Buttons
+            for (int i = 0; i < GSquare.Length; i++)
+            {
+                GSquare[i] = new Green_Square();
+                GSquare[i].Setup();
+                GSquare[i].position.Y = 480;
+                GSquare[i].position.X = i * 100;
+            }
+
+            //Tracking the Orange Sun Button
             SunO.Setup();
             SunO.position = new Vector2(300, 300);
+
+            //Tracking the Red Circle Buttons
+            for (int i = 0; i < RCircle.Length; i++)
+            {
+                RCircle[i] = new Red_Circle_Button();
+                RCircle[i].Setup();
+                RCircle[i].position.Y = 480;
+                RCircle[i].position.X = i * 100;
+            }
+
+            //Tracking the Pink Circle Buttons
+            for (int i = 0; i < PCircle.Length; i++)
+            {
+                PCircle[i] = new Pink_Circle();
+                PCircle[i].Setup();
+                PCircle[i].position.Y = 480;
+                PCircle[i].position.X = i * 100;
+            }
 
             //Tracking the Title Screen
             TS.Setup();
@@ -89,7 +129,7 @@ namespace MohawkGame2D
         {
             Window.ClearBackground(BG);
 
-           //Functions and Classes
+            //Functions and Classes
             Nintendo();
             BorderFrame.Update();
             SunO.Update();
@@ -248,7 +288,31 @@ namespace MohawkGame2D
             for (int i = 0; i < PFlower.Length; i++)
             {
                 PFlower[i].Update();
-            }   
+            }
+
+            //appear the Blue Square Buttons on the screen
+            for (int i = 0; i < BSquare.Length; i++)
+            {
+                BSquare[i].Update();
+            }
+
+            //appear the Green Square Buttons on the screen
+            for (int i = 0; i < GSquare.Length; i++)
+            {
+                GSquare[i].Update();
+            }
+
+            //appear the Red Circle Buttons on the screen
+            for (int i = 0; i < RCircle.Length; i++)
+            {
+                RCircle[i].Update();
+            }
+
+            //appear the Pink Circle Buttons on the screen
+            for (int i = 0; i < PCircle.Length; i++)
+            {
+                PCircle[i].Update();
+            }
         }
         public void TitleAsset()
         {
@@ -257,11 +321,10 @@ namespace MohawkGame2D
             if (timer >= 120 && hasMoved == false)
             {
                 TS.scale = 0.15f;
-                TS.position = new Vector2(265, 15);
+                TS.position = new Vector2(900, 15);
                 hasMoved = true;
             }
         }
-
         public void LOSE()
         {
             //If player Clicks Anywhere but Orange Sun, Deplete one Life 
@@ -324,11 +387,11 @@ namespace MohawkGame2D
                             youwin.position = new Vector2(200, 200);
                             youwin.Size = 400;
                         }
-                    }
                 }
             }
         }
     }
+}
 
 
 

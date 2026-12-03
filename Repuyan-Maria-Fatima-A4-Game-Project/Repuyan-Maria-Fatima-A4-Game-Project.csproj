@@ -25,6 +25,9 @@
     <Compile Update="Orange_Sun.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Compile>
+    <Compile Update="Yellow_Flower.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Update="Assets\BGM.wav">
@@ -39,13 +42,13 @@
     <None Update="Assets\P_Circle.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Assets\Circle_Red_Button.png">
+    <None Update="Assets\R_Circle.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Assets\Flower_Green_Button.png">
+    <None Update="Assets\G_Flower.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Assets\Flower_Purple_Button.png">
+    <None Update="Assets\P_Flower.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Assets\Seamstress.otf">
@@ -54,10 +57,10 @@
     <None Update="Assets\BGM2.wav">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Assets\Square_Blue_Button.png">
+    <None Update="Assets\B_Square.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Assets\Square_Green_Button.png">
+    <None Update="Assets\G_Square.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Assets\O_Sun.png">

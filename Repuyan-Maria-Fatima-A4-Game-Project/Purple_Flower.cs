@@ -14,11 +14,11 @@ namespace MohawkGame2D
         public int Size = 100;
         public void Setup()
         {
-            //add the velocity to the Button1
+            //add the velocity to the Purple Flower
             velocity = Random.Direction() * 300;
 
             //load the texture for the Purple Flower
-            PFlower = Graphics.LoadTexture("Assets/Flower_Purple_Button.png");
+            PFlower = Graphics.LoadTexture("Assets/P_Flower.png");
         }
         public void Update()
         {
