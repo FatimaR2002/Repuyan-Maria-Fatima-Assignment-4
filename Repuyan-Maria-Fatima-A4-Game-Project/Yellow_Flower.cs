@@ -5,12 +5,12 @@ using System.Text;
 
 namespace MohawkGame2D
 {
-    public class Yellow_Flower
+    public class Yellow_Sun
     {
         public Vector2 position;
         public Vector2 velocity;
         public Vector2 radius;
-        public Texture2D YFlower;
+        public Texture2D YSun;
         public int Size = 100;
         public void Setup()
         {
@@ -18,7 +18,7 @@ namespace MohawkGame2D
             velocity = Random.Direction() * 300;
 
             //load the texture for the Yellow Flower
-            YFlower = Graphics.LoadTexture("Assets/Y_Sun.png");
+            YSun = Graphics.LoadTexture("Assets/Y_Sun.png");
         }
         public void Update()
         {
@@ -56,7 +56,7 @@ namespace MohawkGame2D
         public void Render()
         {
             Graphics.Scale = 0.1f;
-            Graphics.Draw(YFlower, position);
+            Graphics.Draw(YSun, position);
         }
     }
 }

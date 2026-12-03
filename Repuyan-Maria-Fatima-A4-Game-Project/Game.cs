@@ -1,6 +1,7 @@
 ﻿// Include the namespaces (code libraries) you need below.
 using MohawkGame2D;
 using System;
+using System.ComponentModel;
 using System.Numerics;
 using System.Security.Cryptography.X509Certificates;
 using System.Xml.Serialization;
@@ -22,41 +23,26 @@ namespace MohawkGame2D
         public Sound Error;
         public Sound Win;
 
-        /// 
-        /// 
-        /// 
+        public int timer = 0;
+        bool hasMoved = false;
+        bool showYouWin = false;
 
         //Classes
         BorderFrame BorderFrame = new BorderFrame();
         Heart heart = new Heart();
-        Title TS = new Title();
+        TitleScreen TS = new TitleScreen();
         Orange_Sun SunO = new Orange_Sun();
-   
-
-
-        /// 
-        /// 
-        /// 
+        YouWin youwin = new YouWin();
 
         //Classes for the Non-Clickable Button Arrays 
         Green_Flower_Button[] GFlower = new Green_Flower_Button[6];
-        PlaceHolder[] placeholder = new PlaceHolder[6];
-        Yellow_Flower[] YFlower = new Yellow_Flower[6];
-
-
+        Yellow_Sun[] YSun = new Yellow_Sun[6];
+        Purple_Flower[] PFlower = new Purple_Flower[6];
         public void Setup()
         {
             Window.SetSize(800, 600);
             Window.SetTitle("Cute as a Button");
 
-            //Tracking the placeholder
-            for (int i = 0; i < placeholder.Length; i++)
-            {
-                placeholder[i] = new PlaceHolder();
-                placeholder[i].Setup();
-                placeholder[i].position.Y = 400;
-                placeholder[i].position.X = i * 80;
-            }
             //Tracking the Green Flower Buttons
             for (int i = 0; i < GFlower.Length; i++)
             {
@@ -65,29 +51,60 @@ namespace MohawkGame2D
                 GFlower[i].position.Y = 480;
                 GFlower[i].position.X = i * 100;
             }
-            //Tracking the Yellow Flower Buttons
-            for (int i = 0; i < YFlower.Length; i++)
+
+            //Tracking the Yellow Sun Buttons
+            for (int i = 0; i < YSun.Length; i++)
             {
-                YFlower[i] = new Yellow_Flower();
-                YFlower[i].Setup();
-                YFlower[i].position.Y = 480;
-                YFlower[i].position.X = i * 100;
+                YSun[i] = new Yellow_Sun();
+                YSun[i].Setup();
+                YSun[i].position.Y = 480;
+                YSun[i].position.X = i * 100;
+            }
+
+            //Tracking the Purple Flower Buttons
+            for (int i = 0; i < PFlower.Length; i++)
+            {
+                PFlower[i] = new Purple_Flower();
+                PFlower[i].Setup();
+                PFlower[i].position.Y = 480;
+                PFlower[i].position.X = i * 100;
             }
 
             //Tracking the Orange Sun
             SunO.Setup();
             SunO.position = new Vector2(300, 300);
 
-            //Load BGM and Sound Effects
-            BGM = Audio.LoadMusic("Assets/Dressmaker_BGM.wav");
+            //Tracking the Title Screen
+            TS.Setup();
+            TS.position = new Vector2(128, 180);
+            TS.scale = 0.3f;
+
+            //Load Assets
+            BGM = Audio.LoadMusic("Assets/BGM2.wav");
             Error = Audio.LoadSound("Assets/Wrong.wav");
+            Win = Audio.LoadSound("Assets/Win.wav");
+            Window.TargetFPS = 60;
         }
-
-
         public void Update()
         {
             Window.ClearBackground(BG);
 
+           //Functions and Classes
+            Nintendo();
+            BorderFrame.Update();
+            SunO.Update();
+
+            Arrays();
+            LOSE();
+            BackgroundMusic();
+            SoundEffects();
+            TS.Update();
+            TitleAsset();
+
+            heart.Update();
+        }
+        public void Nintendo()
+        {
             //Draw the Background for the Nintendo 3DS
             Draw.LineSize = 0f;
             Draw.FillColor = MainBody;
@@ -202,22 +219,6 @@ namespace MohawkGame2D
             Draw.LineColor = Detail;
             Draw.FillColor = Border;
             Draw.Rectangle(new Vector2(60, 290), new Vector2(50, 150));
-
-            //Classes Update for BorderFrame, lives and icon
-            BorderFrame.Update();
-            SunO.Update();
-            TS.Update();
-
-            //Functions 
-            Arrays();
-            LOSE();
-            BackgroundMusic();
-            SoundEffects();
-            Winner();
-
-            //Update Function for "You Lose Screen"
-            heart.Update();
-
         }
         public void BackgroundMusic()
         {
@@ -230,31 +231,39 @@ namespace MohawkGame2D
         }
         public void Arrays()
         {
-            //appear the placeholder on the screen
-            for (int i = 0; i < placeholder.Length; i++)
-            {
-                placeholder[i].Update();
-
-            }
-
             //appear the Green Flower Buttons on the screen
             for (int i = 0; i < GFlower.Length; i++)
             {
                 GFlower[i].Update();
             }
 
-            //appear the Yellow Flower Buttons on the screen
-            for (int i = 0; i < YFlower.Length; i++)
+            //appear the Yellow Sun Buttons on the screen
+            for (int i = 0; i < YSun.Length; i++)
             {
-                YFlower[i].Update();
+                YSun[i].Update();
 
+            }
+
+            //appear the Purple Flower Buttons on the screen
+            for (int i = 0; i < PFlower.Length; i++)
+            {
+                PFlower[i].Update();
+            }   
+        }
+        public void TitleAsset()
+        {
+            //Tracking the Timer for the Title Screen to move down after 3 seconds
+            timer++;
+            if (timer >= 120 && hasMoved == false)
+            {
+                TS.scale = 0.15f;
+                TS.position = new Vector2(265, 15);
+                hasMoved = true;
             }
         }
 
         public void LOSE()
         {
-
-
             //If player Clicks Anywhere but Orange Sun, Deplete one Life 
             if (Input.IsMouseButtonPressed(MouseButton.Left))
             {
@@ -276,36 +285,52 @@ namespace MohawkGame2D
         }
         public void SoundEffects()
         {
-            //If player Depletes a live, play the "Error" Sound Effect
-            if (heart.lives < -1)
+            //play the "error" sound effect when the player loses a life and the "error" sound effect will not play if the player has no more lives left
+            if (Input.IsMouseButtonPressed(MouseButton.Left))
             {
-                if (Input.IsMouseButtonPressed(MouseButton.Left))
+                if (heart.lives > -2)
                 {
-                    heart.lives = 0;
                     Audio.Play(Error);
-                    Audio.SetVolume(Error, 10f);
+                }
+            }
+
+            //play the "Win" sound effect when the player clicks the Orange Sun
+            Vector2 Mouse = Input.GetMousePosition();
+            if (Mouse.X > SunO.position.X && Mouse.X < SunO.position.X + SunO.Size)
+            {
+                if (Mouse.Y > SunO.position.Y && Mouse.Y < SunO.position.Y + SunO.Size)
+                {
+                    if (Input.IsMouseButtonPressed(MouseButton.Left))
+                    {
+                        Audio.Stop(Error);
+                        Audio.Play(Win);
+                        Audio.Stop(BGM);
+                    }
                 }
             }
         }
         public void Winner()
         {
-            //if player Clicks the Orange Sun, play the "Win" Sound Effect and change the screen to a green screen 
+            //Draw "You Win" when the player clicks the Orange Sun
             Vector2 Mouse = Input.GetMousePosition();
             if (Mouse.X > SunO.position.X && Mouse.X < SunO.position.X + SunO.Size)
+            {
                 if (Mouse.Y > SunO.position.Y && Mouse.Y < SunO.position.Y + SunO.Size)
+                {
                     if (Input.IsMouseButtonPressed(MouseButton.Left))
-                    {
-                        Audio.Play(Win);
-                        Draw.LineSize = 0;
-                        Draw.FillColor = Color.Green;
-                        Draw.Rectangle(new Vector2(0, 0), new Vector2(800, 600));
+                        if (showYouWin == true)
+                        {
+                            youwin.Update();
+                            youwin.position = new Vector2(200, 200);
+                            youwin.Size = 400;
+                        }
                     }
-
-
-
+                }
+            }
         }
-
     }
-}
+
+
+
 
 

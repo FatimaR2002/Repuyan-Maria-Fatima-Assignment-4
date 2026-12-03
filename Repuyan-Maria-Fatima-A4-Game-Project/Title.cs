@@ -5,20 +5,22 @@ using System.Text;
 
 namespace MohawkGame2D
 {
-    public class Title
+    public class TitleScreen
     {
-        public string TitleScreen = "Cute as a Button";
-        public Vector2 position = new Vector2(258, 100);
-        Font Seamstress = Text.LoadFont("Assets/Seamstress.otf");
+        public Vector2 radius;
+        public Texture2D Title;
+        public float scale = 0.3f;
+        public Vector2 position;
+
         public void Setup()
         {
-            Text.Font = Seamstress;
+            Title = Graphics.LoadTexture("Assets/Title.png");
         }
         public void Update()
         {
-            //Draw String "Cute as a Button" as the In-Game Title Screen 
-      
-            Text.Draw(TitleScreen, position);
+            //Draw Graphic "Cute as a Button" as the In-Game Title Screen 
+            Graphics.Scale = scale;
+            Graphics.Draw(Title, position);
         }
     }
 }
