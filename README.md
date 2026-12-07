@@ -1,6 +1,6 @@
 **Cute as a Button**
 
-This game is a "finding luigi" concept, where players must click the correct object to win
+This game is a "finding luigi" concept, where players must click the correct object _(Sewing Buttons_ to win
 
 <How to Play>
 
