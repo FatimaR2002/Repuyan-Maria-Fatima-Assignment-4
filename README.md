@@ -1,9 +1,8 @@
-#Cute as a Button: How to Play
+**Cute as a Button**
 
-##Cute As a Button
 This game is a "finding luigi" concept, where players must click the correct object to win
 
-###How to Play 
+<How to Play>
 
 **Player** will use the Mouse's **Left-Click** Button in order to select the correct object.
 
