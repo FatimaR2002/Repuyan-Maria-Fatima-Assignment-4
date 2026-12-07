@@ -15,7 +15,7 @@ namespace MohawkGame2D
         public void Setup()
         {
             //add the velocity to the Orange Sun
-            velocity = Random.Direction() * 100;
+            velocity = Random.Direction() * 300;
 
             //load the texture for the Orange Sun
             SunO = Graphics.LoadTexture("Assets/O_Sun.png");

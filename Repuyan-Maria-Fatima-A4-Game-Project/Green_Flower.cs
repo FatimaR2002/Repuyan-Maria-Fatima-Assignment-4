@@ -5,7 +5,7 @@ using System.Text;
 
 namespace MohawkGame2D
 {
-    public class Green_Flower_Button
+    public class Green_Flower
     {
         public Vector2 position;
         public Vector2 velocity;
@@ -15,16 +15,15 @@ namespace MohawkGame2D
         public void Setup()
         {
             //add the velocity to the Button1
-            velocity = Random.Direction() * 300;
+            velocity = Random.Direction() * 230;
 
             //load the texture for the Green Flower Button
-            GFlower = Graphics.LoadTexture("Assets/Flower_Green_Button.png");
+            GFlower = Graphics.LoadTexture("Assets/G_Flower.png");
 
         }
         public void Update()
         {
             position += velocity * Time.DeltaTime;
-
             //Functions
             Collisions();
             Render();
@@ -56,7 +55,7 @@ namespace MohawkGame2D
         }
         public void Render()
         {
-            Graphics.Scale = 0.1f;
+            Graphics.Scale = 0.06f;
             Graphics.Draw(GFlower, position);
         }
     }

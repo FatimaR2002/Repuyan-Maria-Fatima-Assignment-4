@@ -15,7 +15,7 @@ namespace MohawkGame2D
         public void Setup()
         {
             //add the velocity to the Green Square
-            velocity = Random.Direction() * 300;
+            velocity = Random.Direction() * 450;
             //load the texture for the Green Square
             GSquare = Graphics.LoadTexture("Assets/G_Square.png");
         }

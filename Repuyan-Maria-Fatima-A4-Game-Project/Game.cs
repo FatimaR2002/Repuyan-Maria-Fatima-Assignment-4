@@ -18,29 +18,32 @@ namespace MohawkGame2D
         public Color Screen = new Color("F5F4ED");
         public Color Detail = new Color("F6A93A");
         public Color PlaceHolder1 = new Color("FFB6C1");
-        public Color filter = new Color(0, 255, 255, 10);
+        public Color redfilter = new Color("D22B2B");
+
         public Music BGM;
         public Sound Error;
         public Sound Win;
 
         public int timer = 0;
         bool hasMoved = false;
-        bool showYouWin = false;
-
+        bool showWin = false;
+        bool showObject = true;
         //Classes
         BorderFrame BorderFrame = new BorderFrame();
         Heart heart = new Heart();
         TitleScreen TS = new TitleScreen();
         Orange_Sun SunO = new Orange_Sun();
         YouWin youwin = new YouWin();
+        Chosen_Button Button = new Chosen_Button();
+        FindThisIcon icon = new FindThisIcon();
 
         //Classes for the Non-Clickable Button Arrays 
-        Green_Flower_Button[] GFlower = new Green_Flower_Button[3];
-        Yellow_Sun[] YSun = new Yellow_Sun[3];
-        Purple_Flower[] PFlower = new Purple_Flower[3];
-        Blue_Square[] BSquare = new Blue_Square[3];
-        Green_Square[] GSquare = new Green_Square[4];
-        Red_Circle_Button[] RCircle = new Red_Circle_Button[3];
+        Green_Flower[] GFlower = new Green_Flower[7];
+        Yellow_Sun[] YSun = new Yellow_Sun[4];
+        Purple_Flower[] PFlower = new Purple_Flower[4];
+        Blue_Square[] BSquare = new Blue_Square[4];
+        Green_Square[] GSquare = new Green_Square[5];
+        Red_Circle_Button[] RCircle = new Red_Circle_Button[4];
         Pink_Circle[] PCircle = new Pink_Circle[3];
         public void Setup()
         {
@@ -50,7 +53,7 @@ namespace MohawkGame2D
             //Tracking the Green Flower Buttons
             for (int i = 0; i < GFlower.Length; i++)
             {
-                GFlower[i] = new Green_Flower_Button();
+                GFlower[i] = new Green_Flower();
                 GFlower[i].Setup();
                 GFlower[i].position.Y = 480;
                 GFlower[i].position.X = i * 100;
@@ -119,11 +122,15 @@ namespace MohawkGame2D
             TS.position = new Vector2(128, 180);
             TS.scale = 0.3f;
 
+            //Tracking the youwin
+            youwin.Setup();
+            youwin.position = new Vector2(900, 0);
+            youwin.scale = 0.3f;
+
             //Load Assets
             BGM = Audio.LoadMusic("Assets/BGM2.wav");
             Error = Audio.LoadSound("Assets/Wrong.wav");
             Win = Audio.LoadSound("Assets/Win.wav");
-            Window.TargetFPS = 60;
         }
         public void Update()
         {
@@ -133,6 +140,7 @@ namespace MohawkGame2D
             Nintendo();
             BorderFrame.Update();
             SunO.Update();
+            Button.Update();
 
             Arrays();
             LOSE();
@@ -142,6 +150,8 @@ namespace MohawkGame2D
             TitleAsset();
 
             heart.Update();
+            Winner();
+            youwin.Update();
         }
         public void Nintendo()
         {
@@ -266,7 +276,7 @@ namespace MohawkGame2D
             if (Audio.IsPlaying(BGM) == false)
             {
                 Audio.Play(BGM);
-                Audio.SetVolume(BGM, 0.6f);
+                Audio.SetVolume(BGM, 0.9f);
             }
         }
         public void Arrays()
@@ -318,9 +328,9 @@ namespace MohawkGame2D
         {
             //Tracking the Timer for the Title Screen to move down after 3 seconds
             timer++;
-            if (timer >= 120 && hasMoved == false)
+            if (timer >= 110 && hasMoved == false)
             {
-                TS.scale = 0.15f;
+                TS.scale = 0.1f;
                 TS.position = new Vector2(900, 15);
                 hasMoved = true;
             }
@@ -331,9 +341,10 @@ namespace MohawkGame2D
             if (Input.IsMouseButtonPressed(MouseButton.Left))
             {
                 heart.lives--;
+                Draw.LineSize = 0f;
             }
 
-            //If player Clicks Sun, Do not take away a life and add one life to the player
+            //If player Clicks Sun, Do not take away a life 
             Vector2 Mouse = Input.GetMousePosition();
             if (Mouse.X > SunO.position.X && Mouse.X < SunO.position.X + SunO.Size)
             {
@@ -354,6 +365,7 @@ namespace MohawkGame2D
                 if (heart.lives > -2)
                 {
                     Audio.Play(Error);
+                    Audio.SetVolume(Error, 9f);
                 }
             }
 
@@ -367,26 +379,34 @@ namespace MohawkGame2D
                     {
                         Audio.Stop(Error);
                         Audio.Play(Win);
-                        Audio.Stop(BGM);
+                        Audio.SetVolume(Win, 5f);
+                        youwin.Update();
                     }
                 }
             }
         }
         public void Winner()
         {
-            //Draw "You Win" when the player clicks the Orange Sun
+            //If player finds "Orange Sun", show the you win screen
             Vector2 Mouse = Input.GetMousePosition();
             if (Mouse.X > SunO.position.X && Mouse.X < SunO.position.X + SunO.Size)
             {
                 if (Mouse.Y > SunO.position.Y && Mouse.Y < SunO.position.Y + SunO.Size)
                 {
                     if (Input.IsMouseButtonPressed(MouseButton.Left))
-                        if (showYouWin == true)
+                    {
+                        if (showObject == true)
                         {
-                            youwin.Update();
-                            youwin.position = new Vector2(200, 200);
-                            youwin.Size = 400;
+                            youwin.scale = 0.6f;
+                            youwin.position = new Vector2(-100f, -30f);
+                            showObject = true;
+                            Audio.Stop(BGM);
                         }
+                        else
+                        {
+                            showObject = false;
+                        }
+                    }
                 }
             }
         }

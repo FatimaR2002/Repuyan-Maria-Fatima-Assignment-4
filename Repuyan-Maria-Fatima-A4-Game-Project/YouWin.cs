@@ -9,17 +9,18 @@ namespace MohawkGame2D
     {
         public Vector2 position;
         public Vector2 radius;
-        public Vector2 velocity;
-        public int Size = 100;
-        public Texture2D Winner;
+        public float scale = 0.3f;
+        public Texture2D win;
         public void Setup()
         {
-            Winner = Graphics.LoadTexture("Assets/YouWin.png");
+            win = Graphics.LoadTexture("Assets/Winner.png");
         }
         public void Update()
         {
-            Graphics.Draw(Winner, position);
+            Graphics.Scale = scale;
+            Graphics.Draw(win, position);
         }
+
     }
 
 }

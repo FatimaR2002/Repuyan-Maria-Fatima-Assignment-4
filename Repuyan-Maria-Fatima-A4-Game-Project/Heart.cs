@@ -30,7 +30,6 @@ namespace MohawkGame2D
             }
             //Functions 
             DepleteLives();
-            Sound();
         }
         public void DepleteLives()
         {
@@ -44,14 +43,6 @@ namespace MohawkGame2D
                 Text.Size = 50;
                 Text.Draw("You Lose", position);
             }
-        }
-        public void Sound()
-        {
-            if (lives <= 0)
-            {
-            }
-
-
         }
     }
 }

@@ -15,7 +15,7 @@ namespace MohawkGame2D
         public void Setup()
         {
             //add the velocity to the Pink Circle
-            velocity = Random.Direction() * 300;
+            velocity = Random.Direction() * 250;
 
             //load the texture for the Pink Circle
             PCircle = Graphics.LoadTexture("Assets/P_Circle.png");
@@ -54,7 +54,7 @@ namespace MohawkGame2D
         }
         public void Render()
         {
-            Graphics.Scale = 0.1f;
+            Graphics.Scale = 0.07f;
             Graphics.Draw(PCircle, position);
         }
     }

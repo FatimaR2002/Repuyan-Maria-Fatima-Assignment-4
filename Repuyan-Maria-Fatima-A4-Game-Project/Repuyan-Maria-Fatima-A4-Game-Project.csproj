@@ -39,6 +39,9 @@
     <None Update="Assets\Dressmaker_BGM.wav">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Assets\Icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Assets\P_Circle.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -69,7 +72,10 @@
     <None Update="Assets\Title.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Assets\WinScreen.png">
+    <None Update="Assets\Win.wav">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Assets\Winner.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Assets\Y_Sun.png">
