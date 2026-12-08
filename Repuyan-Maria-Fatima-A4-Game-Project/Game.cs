@@ -17,34 +17,34 @@ namespace MohawkGame2D
         public Color Border = new Color("F2C65F");
         public Color Screen = new Color("F5F4ED");
         public Color Detail = new Color("F6A93A");
-        public Color PlaceHolder1 = new Color("FFB6C1");
-        public Color redfilter = new Color("D22B2B");
 
+        //Sounds and Graphics
         public Music BGM;
         public Sound Error;
         public Sound Win;
+        public Texture2D SunIcon;
 
+        //int and bools and Vector2s
         public int timer = 0;
         bool hasMoved = false;
-        bool showWin = false;
         bool showObject = true;
+        public Vector2 Iposition = new Vector2(670, 70);
+
         //Classes
         BorderFrame BorderFrame = new BorderFrame();
         Heart heart = new Heart();
         TitleScreen TS = new TitleScreen();
         Orange_Sun SunO = new Orange_Sun();
         YouWin youwin = new YouWin();
-        Chosen_Button Button = new Chosen_Button();
-        FindThisIcon icon = new FindThisIcon();
 
         //Classes for the Non-Clickable Button Arrays 
         Green_Flower[] GFlower = new Green_Flower[7];
-        Yellow_Sun[] YSun = new Yellow_Sun[4];
+        Yellow_Sun[] YSun = new Yellow_Sun[5];
         Purple_Flower[] PFlower = new Purple_Flower[4];
-        Blue_Square[] BSquare = new Blue_Square[4];
+        Blue_Square[] BSquare = new Blue_Square[5];
         Green_Square[] GSquare = new Green_Square[5];
         Red_Circle_Button[] RCircle = new Red_Circle_Button[4];
-        Pink_Circle[] PCircle = new Pink_Circle[3];
+        Pink_Circle[] PCircle = new Pink_Circle[4];
         public void Setup()
         {
             Window.SetSize(800, 600);
@@ -131,6 +131,7 @@ namespace MohawkGame2D
             BGM = Audio.LoadMusic("Assets/BGM2.wav");
             Error = Audio.LoadSound("Assets/Wrong.wav");
             Win = Audio.LoadSound("Assets/Win.wav");
+            SunIcon = Graphics.LoadTexture("Assets/Icon.png");
         }
         public void Update()
         {
@@ -140,7 +141,6 @@ namespace MohawkGame2D
             Nintendo();
             BorderFrame.Update();
             SunO.Update();
-            Button.Update();
 
             Arrays();
             LOSE();
@@ -152,6 +152,7 @@ namespace MohawkGame2D
             heart.Update();
             Winner();
             youwin.Update();
+            ShowIcon();
         }
         public void Nintendo()
         {
@@ -409,6 +410,12 @@ namespace MohawkGame2D
                     }
                 }
             }
+        }
+        public void ShowIcon()
+        {
+            //Display Orange Sun on the top right of the screen 
+            Graphics.Scale = 0.1f;
+            Graphics.Draw(SunIcon, Iposition);
         }
     }
 }
